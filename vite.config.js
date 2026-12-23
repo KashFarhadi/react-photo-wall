@@ -26,7 +26,7 @@ const INDEX = new URL('index.html', self.location).href;
 const FILES = ${JSON.stringify(files)}.map(file => new URL(file, self.location).href);
 
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES)));
+  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES.map(url => new Request(url, { cache: 'reload' })))));
 });
 
 self.addEventListener('activate', event => {
